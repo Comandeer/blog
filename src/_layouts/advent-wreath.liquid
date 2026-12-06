@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html class="no-js" lang="pl" prefix="og: http://ogp.me/ns#" vocab="http://schema.org">
   {% capture title %}{{ site.categoryNames[ tag ] | escape }}{% endcapture %}
   {% capture description %}Zachęcam do przeglądnięcia wpisów z kategorii {{ site.categoryNames[ tag ] | escape }} – a nuż coś Cię zaciekawi!{% endcapture %}
@@ -75,8 +75,6 @@
 
 	body {
 		container: wreath-container / inline-size;
-		display: grid;
-		place-items: center;
 
 		@container ( inline-size < 45ch ) {
 			wreath- {
