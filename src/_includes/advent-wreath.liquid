@@ -1,0 +1,10 @@
+{% assign posts = include.posts %}
+{% assign dates = include.dates %}
+
+<wreath->
+	<ol role="list">
+		{% for date in dates %}
+		<li>{% adventCandle date, posts %}</li>
+		{%  endfor %}
+	</ol>
+</wreath->

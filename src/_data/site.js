@@ -15,7 +15,8 @@ export default {
 		wspolpraca: 'Współpraca',
 		'platna-wspolpraca': 'Płatna współpraca',
 		'daj-sie-poznac-2017': 'Daj się poznać 2017',
-		'adwent-2025': 'Adwent 2025'
+		'adwent-2025': 'Adwent 2025',
+		'adwent-2026': 'Adwent 2026'
 	},
 	projectNames: {
 		'czasomierze': 'Czasomierze',

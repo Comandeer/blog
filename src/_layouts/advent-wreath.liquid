@@ -1,0 +1,227 @@
+<!doctype html>
+<html class="no-js" lang="pl" prefix="og: http://ogp.me/ns#" vocab="http://schema.org">
+  {% capture title %}{{ site.categoryNames[ tag ] | escape }}{% endcapture %}
+  {% capture description %}Zachęcam do przeglądnięcia wpisów z kategorii {{ site.categoryNames[ tag ] | escape }} – a nuż coś Cię zaciekawi!{% endcapture %}
+  {% include 'head' %}
+  <body>
+	<style>
+	@property --wreath-thickness {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --wreath-color {
+		syntax: "<color>";
+		inherits: true;
+		initial-value: #000;
+	}
+	@property --candle-block-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --candle-inline-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --candle-color {
+		syntax: "<color>";
+		inherits: true;
+		initial-value: #000;
+	}
+	@property --candle-shadow-color {
+		syntax: "<color>";
+		inherits: true;
+		initial-value: #000;
+	}
+	@property --wick-block-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --wick-inline-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --wick-color {
+		syntax: "<color>";
+		inherits: true;
+		initial-value: #000;
+	}
+	@property --flame-block-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+	@property --flame-inline-size {
+		syntax: "<length> | <percentage>";
+		inherits: true;
+		initial-value: 1px;
+	}
+
+	@keyframes --flame-flicker {
+		0% {
+			transform: scale(1) rotate(-2deg);
+		}
+		50% {
+			transform: scale(1.08, 0.94) rotate(2deg);
+		}
+		100% {
+			transform: scale(0.96, 1.05) rotate(-1deg);
+		}
+	}
+
+	body {
+		container: wreath-container / inline-size;
+		display: grid;
+		place-items: center;
+
+		@container ( inline-size < 45ch ) {
+			wreath- {
+				ol {
+					list-style-type: '⏳';
+
+					li:has(a) {
+						list-style-type: '🕯️';
+					}
+				}
+			}
+		}
+
+		@container ( inline-size >= 45ch ) {
+			wreath- {
+				--wreath-thickness: calc(var(--candle-block-size) / 2);
+				--wreath-color: #23532d;
+				--candle-block-size: 88px;
+				--candle-inline-size: calc(var(--candle-block-size) / 4);
+				--candle-color: #6b3fa0;
+				--candle-shodow-color: #000;
+				--wick-block-size: 12px;
+				--wick-inline-size: calc(var(--wick-block-size) / 3);
+				--wick-color: var(--secondary);
+				--flame-block-size: calc(2 * var(--wick-block-size));
+				--flame-inline-size: calc(2 * var(--wick-inline-size));
+
+				display: grid;
+				place-items: center;
+				padding-block-start: calc(var(--candle-block-size) + var(--flame-block-size));
+
+				ol {
+					list-style: none;
+					margin: 0;
+					padding: 0;
+					inline-size: 90cqi;
+					max-block-size: 100cqb;
+					aspect-ratio: 1;
+					border-radius: 50%;
+					border: var(--wreath-thickness) solid var(--wreath-color);
+					position: relative;
+
+					li {
+						position: absolute;
+						block-size: var(--candle-block-size);
+						inline-size: var(--candle-inline-size);
+						background: var(--candle-color);
+						box-shadow: inset -4px 0 6px color(from var(--candle-shadow-color) srgb r g b / 0.25);
+
+						&::before {
+							content: "";
+							position: absolute;
+							inset-block-start: calc(-1 * var(--wick-block-size));
+							inset-inline-start: calc(50% - var(--wick-inline-size) / 2);
+							inline-size: var(--wick-inline-size);
+							block-size: var(--wick-block-size);
+							background: var(--wick-color);
+						}
+
+						&:has(a)::after {
+							content: "";
+							position: absolute;
+							inset-block-start: calc(-1 * var(--flame-block-size));
+							inset-inline-start: calc(50% - var(--flame-inline-size) / 2);
+							inline-size: var(--flame-inline-size);
+							block-size: var(--flame-block-size);
+							border-radius: 50% / 65% 65% 35% 35%;
+							background: radial-gradient(
+								circle at 50% 70%,
+								#fff7b2,
+								#ff9d00 65%,
+								#ff4d00
+							);
+							opacity: 0.8;
+
+							@media (prefers-reduced-motion: no-preference) {
+								animation: --flame-flicker 1.2s infinite alternate ease-in-out;
+							}
+						}
+
+						&:nth-child(1) {
+							inset-block-start: calc(-1 * var(--candle-block-size));
+							inset-inline-start: calc(50% - var(--candle-inline-size) / 2);
+
+							:where(a, span) {
+								inset-block-start: 100%;
+								inset-inline-start: 50%;
+								translate: -50% 0;
+							}
+						}
+
+						&:nth-child(2) {
+							inset-block-start: calc(50% - var(--candle-block-size) / 2);
+							inset-inline-end: calc(-0.5 * var(--wreath-thickness) - var(--candle-inline-size) / 2);
+
+							:where(a, span) {
+								inset-block-start: 50%;
+								inset-inline-end: var(--wreath-thickness);
+								translate: 0 -50%;
+							}
+						}
+
+						&:nth-child(3) {
+							inset-block-end: calc(-0.5 * var(--candle-block-size));
+							inset-inline-start: calc(50% - var(--candle-inline-size) / 2);
+
+							:where(a, span) {
+								inset-block-end: calc(100% + var(--flame-block-size));
+								inset-inline-start: 50%;
+								translate: -50% 0;
+							}
+						}
+
+						&:nth-child(4) {
+							inset-block-start: calc(50% - var(--candle-block-size) / 2);
+							inset-inline-start: calc(-0.5 * var(--wreath-thickness) - var(--candle-inline-size) / 2);
+
+							:where(a, span) {
+								inset-block-start: 50%;
+								inset-inline-start: var(--wreath-thickness);
+								translate: 0 -50%;
+							}
+						}
+
+						:where(a, span) {
+							position: absolute;
+							text-align: center;
+							font-size: 1.25rem;
+						}
+					}
+				}
+			}
+		}
+	}
+	</style>
+	{% include 'header' %}
+	<main id="tresc">
+	  <hgroup>
+		<h1>{{ site.categoryNames[tag] | escape }}</h1>
+	  </hgroup>
+	  {{ content }}
+
+	  {% include 'advent-wreath' category=tag posts=collections[ tag ] dates=dates %}
+	  {% include 'rss-subscribe' %}
+	</main>
+	{% include 'footer' %}
+  </body>
+</html>

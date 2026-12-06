@@ -3,6 +3,7 @@ import { resolve as resolvePath } from 'node:path';
 import { cwd } from 'node:process';
 import { load } from 'cheerio';
 import site from './src/_data/site.js';
+import { cfUrl } from './filters/cfUrl.js';
 import { markdownIt } from './plugins/markdownIt.js';
 import { assetPipeline } from './plugins/assetPipeline.js';
 import { disqusShortCode } from './shortcodes/disqus.js';
@@ -11,6 +12,7 @@ import { rssLink, rssLabel } from './shortcodes/rss.js';
 import { createNoteShortCode } from './shortcodes/note.js';
 import { createLiquidPreprocessor } from './plugins/liquidPreprocessor.js';
 import { imageShortCode } from './shortcodes/image.js';
+import { adventCandle } from './shortcodes/adventCandle.js';
 
 const MORE_COMMENT_REGEX = /<!--\s*more\s*-->/;
 
@@ -147,6 +149,7 @@ export default function( eleventyConfig ) {
 	eleventyConfig.addAsyncShortcode( 'image', imageShortCode );
 	eleventyConfig.addAsyncShortcode( 'figure', createFigureShortCode( markdownIt ) );
 	eleventyConfig.addAsyncShortcode( 'disqus', disqusShortCode );
+	eleventyConfig.addShortcode( 'adventCandle', adventCandle );
 	eleventyConfig.addShortcode( 'rss_link', rssLink );
 	eleventyConfig.addShortcode( 'rss_label', rssLabel );
 	eleventyConfig.addPairedShortcode( 'note', createNoteShortCode( markdownIt ) );
@@ -160,8 +163,4 @@ export default function( eleventyConfig ) {
 			output: 'dist'
 		}
 	};
-}
-
-function cfUrl( url ) {
-	return url.replace( /index\.html$/, '' ).replace( /\.html$/, '' );
 }
