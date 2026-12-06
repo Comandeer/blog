@@ -196,6 +196,9 @@ importers:
       html-minifier:
         specifier: ^5.4.1
         version: 5.4.1
+      luxon:
+        specifier: ^3.7.2
+        version: 3.7.2
       markdown-it:
         specifier: ^15.0.3
         version: 15.0.3

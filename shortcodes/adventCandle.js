@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon';
 import { cfUrl } from '../filters/cfUrl.js';
 
 /**
@@ -9,7 +10,10 @@ export function adventCandle( date, posts ) {
 	const normalizedDate = normalizeDate( date );
 	const plDate = toPlDate( normalizedDate );
 	const post = posts.find( ( { page } ) => {
-		return isSameDate( page.date, normalizedDate );
+		const postDate = normalizeDate( page.date );
+		const diff = postDate.diff( normalizedDate, [ 'days' ] );
+
+		return Math.floor( diff.days ) === 0;
 	} );
 
 	if ( post === undefined ) {
@@ -21,36 +25,27 @@ export function adventCandle( date, posts ) {
 
 /**
  *
- * @param {Date} date1
- * @param {Date} date2
- */
-function isSameDate( date1, date2 ) {
-	return date1.getUTCFullYear() === date2.getUTCFullYear() &&
-		date1.getUTCMonth() === date2.getUTCMonth() &&
-		date1.getUTCDate() === date2.getUTCDate();
-}
-
-/**
- *
  * @param {string | Date} date
- * @returns {Date}
+ * @returns {DateTime}
  */
 function normalizeDate( date ) {
 	if ( typeof date === 'string' ) {
-		return new Date( Date.parse( date ) );
+		return DateTime.fromISO( date, {
+			setZone: 'Europe/Warsaw'
+		} );
 	}
 
-	return date;
+	return DateTime.fromJSDate( date, {
+		zone: 'Europe/Warsaw'
+	} );
 }
 
 /**
- * @param {Date} date
+ * @param {DateTime} date
  */
 function toPlDate( date ) {
-	const formatter = new Intl.DateTimeFormat( 'pl', {
+	return date.setLocale( 'pl' ).toLocaleString( {
 		day: 'numeric',
 		month: 'long'
 	} );
-
-	return formatter.format( date );
 }
