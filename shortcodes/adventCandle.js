@@ -1,19 +1,17 @@
-import { DateTime } from 'luxon';
 import { cfUrl } from '../filters/cfUrl.js';
 
 /**
  *
  * @param {string | Date} date
- * @param {Array<{url: string;page:{date: Date;};}>} posts
+ * @param {Array<{url: string;page:{date: Date;inputPath: string;};}>} posts
  */
 export function adventCandle( date, posts ) {
-	const normalizedDate = normalizeDate( date );
-	const plDate = toPlDate( normalizedDate );
+	const candleDate = getDateAsString( date );
+	const plDate = toPlDate( date );
 	const post = posts.find( ( { page } ) => {
-		const postDate = normalizeDate( page.date );
-		const diff = postDate.diff( normalizedDate, [ 'days' ] );
+		const postDate = getDateAsString( page.date );
 
-		return Math.floor( diff.days ) === 0;
+		return postDate === candleDate;
 	} );
 
 	if ( post === undefined ) {
@@ -25,27 +23,24 @@ export function adventCandle( date, posts ) {
 
 /**
  *
- * @param {string | Date} date
- * @returns {DateTime}
+ * @param {string | Date} rawDate
+ * @returns {string}
  */
-function normalizeDate( date ) {
-	if ( typeof date === 'string' ) {
-		return DateTime.fromISO( date, {
-			setZone: 'Europe/Warsaw'
-		} );
-	}
+function getDateAsString( rawDate ) {
+	const dateAsString = typeof rawDate === 'string' ? rawDate : rawDate.toISOString();
+	const [ date ] = dateAsString.split( 'T' );
 
-	return DateTime.fromJSDate( date, {
-		zone: 'Europe/Warsaw'
-	} );
+	return date;
 }
 
 /**
- * @param {DateTime} date
+ * @param {Date} date
  */
 function toPlDate( date ) {
-	return date.setLocale( 'pl' ).toLocaleString( {
+	const formatter = new Intl.DateTimeFormat( 'pl', {
 		day: 'numeric',
 		month: 'long'
 	} );
+
+	return formatter.format( date );
 }
