@@ -30,7 +30,7 @@ Pierwsze podejrzenia nasuwa już sam język, w jakim napisano ten wpis na blogu.
 >
 >   [Przez ponad dwa lata, AMP był wiodącym formatem służącym tworzeniu nieustannie wspaniałych doświadczeń użytkownika i Google kontynuuje szerokie inwestycje w tę dobrze zbadaną ścieżkę prowadzącą do stworzenia użytkownikocentrycznej Sieci.]
 
-{% include 'embed' src="https://giphy.com/embed/pVAMI8QYM42n6" %}
+{% embed "https://giphy.com/embed/pVAMI8QYM42n6" %}
 
 Przejdźmy może do ciekawszych rzeczy…
 

@@ -22,7 +22,7 @@ Innymi słowy: 24 grudnia blog powinien powiększyć się o 24 artykuły. Taki j
 
 Natomiast trudno robić kalendarz adwentowy bez [_kalendarza adwentowego_](https://blog.comandeer.pl/kategorie/adwent-2025/). Można się nim także [pobawić na Codepenie](https://codepen.io/Comandeer/pen/jEqKQBZ):
 
-{%include 'embed' src="https://codepen.io/Comandeer/pen/jEqKQBZ" %}
+{% embed "https://codepen.io/Comandeer/pen/jEqKQBZ" %}
 
 Nie będę ukrywał, że zainspirowałem się [kalendarzem adwentowym HTMHell](https://www.htmhell.dev/adventcalendar/). Tam też poszczególne wpisy są reprezentowane jako prostokątne karty z numerkami. Każda karta się odwraca po najechaniu. Jednak w HTMHell na odwrocie karty też jest tylko numer dnia. Ja z kolei umieściłem tam tytuł wpisu.
 

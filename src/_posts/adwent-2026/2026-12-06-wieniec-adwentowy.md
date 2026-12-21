@@ -22,7 +22,7 @@ To jednak oznacza, że zgodnie z prawidłami powinienem zacząć tegoroczny cykl
 
 Przystąpiłem więc do pracy i stworzyłem _jakże uroczy_ wieniec adwentowy:
 
-{% include 'embed' src="https://codepen.io/editor/Comandeer/pen/01a24897-1553-7d91-9a80-67c49a533430" %}
+{% embed "https://codepen.io/editor/Comandeer/pen/01a24897-1553-7d91-9a80-67c49a533430" %}
 
 Sam wieniec to zwykła [lista uporządkowana](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol) w HTML-u:
 

@@ -251,7 +251,7 @@ Całość kodu prezentuje się następująco:
 
 Tak naprawdę samo stworzenie skryptozakładki sprowadza się do przepuszczenia powyższego kodu JS przez funkcję `encodeURIComponent()`, a następnie zrobienie z tego URL-a. Ale że to nudne, przygotowałem proste narzędzie do konwersji:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/MYyRgBB" %}
+{% embed "https://codepen.io/Comandeer/pen/MYyRgBB" %}
 
 Generator składa się z dwóch zasadniczych części: formularza w HTML-u oraz JS-owego kodu jego obsługi. Sam formularz jest prosty:
 

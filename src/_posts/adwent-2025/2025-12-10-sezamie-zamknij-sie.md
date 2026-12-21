@@ -79,6 +79,6 @@ Warto też zaznaczyć, że CloseWatcher jest jednorazowy. W momencie, gdy zajdzi
 
 A na koniec – małe demko zamykalnego, wjeżdżającego menu:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/raePOvW" %}
+{% embed "https://codepen.io/Comandeer/pen/raePOvW" %}
 
 Jedyny problem? [Kompatybilność](https://caniuse.com/wf-closewatcher). Na razie to API jest dostępne jedynie w Chrome. A szkoda, zdecydowanie uprościłoby życie tym wszystkim, którzy muszą coś _zamknąć_.

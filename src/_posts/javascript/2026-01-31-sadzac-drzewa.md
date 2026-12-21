@@ -78,13 +78,13 @@ const component = myFunction( 'article', null,
 
 Dzięki temu możemy podstawić naszą implementację `React.createElement()`, która czekała na ten moment _niemalże 9 lat_:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/NPrYRaw" %}
+{% embed "https://codepen.io/Comandeer/pen/NPrYRaw" %}
 
 {% note %}[CodePen pozwala używać Babela](https://blog.codepen.io/documentation/es-modules-on-codepen/#react-and-jsx) do pisania JS-a, dzięki czemu działa na nim JSX.{% endnote %}
 
 Ale wypluwanie elementów HTML z JSX-a jest _nudne_. Tak naprawdę można generować absolutnie wszystko, co da się zapisać jako drzewko elementów. Jak np. tekstowe drzewko plików:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/JoKLRyg" %}
+{% embed "https://codepen.io/Comandeer/pen/JoKLRyg" %}
 
 W tym przypadku funkcja obsługująca JSX wygląda następująco:
 
@@ -168,6 +168,6 @@ Większość logiki została taka sama, pojawił się jedynie dodatkowy warunek 
 
 Nasza obsługa komponentów prezentuje się następująco:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/ogLqBPm" %}
+{% embed "https://codepen.io/Comandeer/pen/ogLqBPm" %}
 
 I tak oto udało nam się przygotować własną, prostą obsługę JSX-a! Oczywiście, nie jest ona skończona, brakuje choćby sensownej obsługi [fragmentów](https://react.dev/reference/react/Fragment). Niemniej jest fajnym punktem wyjścia do dalszych eksperymentów.

@@ -41,7 +41,7 @@ Innymi słowy: "okazywanie zainteresowania" to ulepszony hover. Działa bowiem n
 
 Nowe API jest podobne do istniejącego [Invoker Commands API](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API). Jego głównym elementem jest [atrybut `[interestfor]`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#interestfor). Można go dodać do elementów [`a`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a), [`area`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area), [`button`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button) oraz [`a` w SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/a). Wskazuje on na element, z którym coś ma się stać, gdy elementowi z tym atrybutem okaże się zainteresowanie. Sztandarowym przykładem jest pokazanie tooltipa:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/xbVNNYJ" %}
+{% embed "https://codepen.io/Comandeer/pen/xbVNNYJ" %}
 
 ```html
 <button interestfor="tooltip">Jakiś przycisk</button> <!-- 1 -->
@@ -78,7 +78,7 @@ W powyższym przykładzie [ustawiliśmy opóźnienie](https://developer.mozilla.
 
 Można jednak tworzyć o wiele bardziej skomplikowane interakcje, niż pokazywanie tooltipa:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/OPNYYqN" %}
+{% embed "https://codepen.io/Comandeer/pen/OPNYYqN" %}
 
 W powyższym przykładzie najechanie na przycisk sprawi trzy rzeczy:
 

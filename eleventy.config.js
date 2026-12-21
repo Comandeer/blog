@@ -13,6 +13,7 @@ import { createNoteShortCode } from './shortcodes/note.js';
 import { createLiquidPreprocessor } from './plugins/liquidPreprocessor.js';
 import { imageShortCode } from './shortcodes/image.js';
 import { adventCandle } from './shortcodes/adventCandle.js';
+import { embedShortCode } from './shortcodes/embed.js';
 
 const MORE_COMMENT_REGEX = /<!--\s*more\s*-->/;
 
@@ -103,25 +104,6 @@ export default function( eleventyConfig ) {
 		return excerpt.trim();
 	} );
 
-	eleventyConfig.addFilter( 'embedOrigin', ( url ) => {
-		if ( url.startsWith( 'https://codepen.io' ) ) {
-			return ' na CodePenie.';
-		}
-
-		if ( url.startsWith( 'https://jsfiddle.net' ) ) {
-			return ' na JSFiddle.';
-		}
-
-		if ( url.startsWith( 'https://giphy.com' ) ) {
-			return ' na Giphy.';
-		}
-
-		if ( url.startsWith( 'https://www.youtube.com' ) ) {
-			return ' na YouTubie.';
-		}
-
-		return '';
-	} );
 	eleventyConfig.addFilter( 'commentUrl', ( permalink ) => {
 		const searchParams = new URLSearchParams();
 
@@ -146,6 +128,7 @@ export default function( eleventyConfig ) {
 		return $( 'body' ).html().replace( MORE_COMMENT_REGEX, '' );
 	} );
 
+	eleventyConfig.addAsyncShortcode( 'embed', embedShortCode );
 	eleventyConfig.addAsyncShortcode( 'image', imageShortCode );
 	eleventyConfig.addAsyncShortcode( 'figure', createFigureShortCode( markdownIt ) );
 	eleventyConfig.addAsyncShortcode( 'disqus', disqusShortCode );

@@ -161,7 +161,7 @@ Dodatkowo [metoda `navigation.entries()`](https://developer.mozilla.org/en-US/do
 
 Przygotowałem prostą piaskownicę, w której można pobawić się Navigation API:
 
-{% include 'embed' src="https://codepen.io/editor/Comandeer/pen/01a29463-45f9-70c7-97ec-7641fb8e5332" %}
+{% embed "https://codepen.io/editor/Comandeer/pen/01a29463-45f9-70c7-97ec-7641fb8e5332" %}
 
 Umieściłem w niej większość sposobów nawigacji:
 

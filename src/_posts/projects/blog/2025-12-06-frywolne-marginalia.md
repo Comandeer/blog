@@ -18,7 +18,7 @@ Nie będę ukrywał – ten blog pełen jest dygresji. Na tyle ich tutaj dużo, 
 
 Przyjrzyjmy się najpierw, jak kiedyś wyglądały dygresje:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/zxqMwdv" %}
+{% embed "https://codepen.io/Comandeer/pen/zxqMwdv" %}
 
 Od strony HTML-a był to jeden element, najczęściej `p`, z klasą `.note`:
 
@@ -64,7 +64,7 @@ Innymi słowy, potrzebowałem nowych dygresji!
 
 Tak oto prezentuje się finalny efekt:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/emZQWQJ" %}
+{% embed "https://codepen.io/Comandeer/pen/emZQWQJ" %}
 
 ### Lepszy HTML
 

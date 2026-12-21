@@ -31,7 +31,7 @@ Skoro nie mogłem użyć Cosmic UI w jego oryginalnej postaci, stwierdziłem, ż
 
 Element `.component` zawiera w sobie dwa elementy: grafikę SVG oraz kontener z treścią komponentu. Cały komponent jest pozycjonowany relatywnie, natomiast sama grafika – absolutnie. Dzięki temu może być użyta jako tło dla komponentu. Tę technikę (przy użyciu `div`a zamiast SVG) zobaczyć można na poniższym przykładzie:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/VYvJNVE" %}
+{% embed "https://codepen.io/Comandeer/pen/VYvJNVE" %}
 
 Skoro więc sztuczka jest tak prosta, wystarczy wyciągnąć SVG z kodu i pora na CS-a… znaczy na poboczny projekt. Tylko pojawił się pewien problem: w [repozytorium Cosmic UI](https://github.com/rizkimuhammada/cosmic-ui) nie było żadnego pliku SVG. To była druga czerwona lampka, którą zignorowałem. Zacząłem więc szperać w kodzie. Zauważyłem, że wszystkie komponenty używają komponentu `Frame`. On sam z kolei opisany był jako służący do wyświetlania niestandardowych ramek SVG dla pozostałych komponentów. Spojrzałem na przykład użycia:
 

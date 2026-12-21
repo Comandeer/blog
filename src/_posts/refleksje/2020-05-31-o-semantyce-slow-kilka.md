@@ -36,7 +36,7 @@ Jeśli chodzi o samo znaczenie, to… `div` nic nie znaczy sam w sobie. Nie ukry
 
 Podsumowując: `div` jest elementem semantycznym, ponieważ ma znaczenie: nic nie znaczy, ale równocześnie może coś znaczyć, niemniej nie w sposób istotny dla użytkownika.
 
-{% include 'embed' src="https://giphy.com/embed/HfFccPJv7a9k4" %}
+{% embed "https://giphy.com/embed/HfFccPJv7a9k4" %}
 
 Spróbujmy jednak połapać się w tym galimatiasie!
 

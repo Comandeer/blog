@@ -33,7 +33,7 @@ Wyobraźmy sobie prosty kod HTML + JS:
 </script>
 ```
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/oNPzWEZ" %}
+{% embed "https://codepen.io/Comandeer/pen/oNPzWEZ" %}
 
 Mamy kontener z powiadomieniami (1), a pod spodem knefel, który ma je usuwać (2). Podczepiona jest do niego przy pomocy atrybutu `[onclick]` funkcja `clear()` (3), która ustawia własność `innerHTML` kontenera na pusty ciąg znaków. Ot, całkiem prosty kawałek kodu.
 
@@ -98,7 +98,7 @@ Otóż okazuje się, że istnieje [metoda `document.clear()`](https://developer.
 </script>
 ```
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/OJoRmQE" %}
+{% embed "https://codepen.io/Comandeer/pen/OJoRmQE" %}
 
 Po kliknięciu przycisku, w konsoli pojawi się `true`. Czyli nasza funkcja `clear()` została nadpisana przez metodę `document`u o tej samej nazwie. Innymi słowy, kod wewnątrz `[onclick]`a jest  mniej więcej równoznaczny z poniższym:
 
@@ -120,7 +120,7 @@ Nie byłbym sobą, gdybym nie poszperał w specyfikacji, żeby znaleźć wyjaśn
 </form>
 ```
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/yLxabvd" %}
+{% embed "https://codepen.io/Comandeer/pen/yLxabvd" %}
 
 * `reset()` pochodzi z formularza ([`HTMLFormElement#reset()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset)),
 * `clear()` to już wspominane wcześniej `document.clear()`,

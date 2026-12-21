@@ -20,7 +20,7 @@ W 2024 wspominałem o [zwrocie deklaratywnym w standardach sieciowych](https://b
 
 Wyzwalacze, a dokładniej [<i lang="en">Invoker Commands API</i> (API Komend Wyzwalacza)](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API), dodają dwa nowe atrybuty: [`[command]`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command) oraz [`[commandfor]`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor). Można ich użyć do przypięcia komend do określonych elementów:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/VYaEqXa" %}
+{% embed "https://codepen.io/Comandeer/pen/VYaEqXa" %}
 
 W powyższym przykładzie nie ma ani linijki JS-a. Zarówno otwarcie, jak i zamknięcie modala, są zrobione przy pomocy nowego API. Przyjrzyjmy się, jak można to zrobić, na przykładzie otwierania:
 
@@ -75,7 +75,7 @@ Do elementu `#logo` [przypinamy nasłuchiwacz zdarzenia](https://developer.mozil
 
 Efekt końcowy wygląda tak:
 
-{% include 'embed' src="https://codepen.io/Comandeer/pen/WbwaLBg" %}
+{% embed "https://codepen.io/Comandeer/pen/WbwaLBg" %}
 
 {% note %}Dla wbudowanych komend zdarzenie `command` również się odpali.{% endnote %}
 
