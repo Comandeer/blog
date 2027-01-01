@@ -204,8 +204,8 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0
       html-minifier:
-        specifier: ^5.6.1
-        version: 5.6.1
+        specifier: ^5.6.4
+        version: 5.6.4
       markdown-it:
         specifier: ^15.2.1
         version: 15.2.1
@@ -1197,8 +1197,8 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  html-minifier@5.6.1:
-    resolution: {integrity: sha512-HtqTiOsCkw/4Lv8RbRhLi31xnzHai1mwAY3yQ6X4ZucL6CaLAMnphFeMGOVWvho9hkd7gWgNxRkGqJOA0+JmgQ==}
+  html-minifier@5.6.4:
+    resolution: {integrity: sha512-HhnY1O8Ln33RjLm6mZkMcTXBD2CKO5DSbaiCVnAfJyvtM6xLwCwuzyPFztWeORaGIp8fYVojhHl3vYQbPBCsgQ==}
     engines: {node: '>=22.13'}
     hasBin: true
     peerDependencies:
@@ -2867,7 +2867,7 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  html-minifier@5.6.1:
+  html-minifier@5.6.4:
     dependencies:
       acorn: 8.19.2
       commander: 15.1.0
